@@ -234,6 +234,10 @@ Quiz cards within a file in reverse order.
 "Dry-run"; disregard the due dates and do not modify them.
 
 .TP
+\fB-m
+Run on hardv code blocks in markdown files.
+
+.TP
 \fB-n \fIn\fR
 Quiz at most \fIn\fR cards.
 

@@ -20,6 +20,7 @@ help(void)
 	puts("	-r	randomize the quiz order");
 	puts("	-v	reverse the quiz order within a file");
 	puts("	-d	dry-run: ignore date fields and do not write to them");
+  puts("  -m  apply to markdown code blocks");
 	puts("	-n N	quiz at most N cards");
 	puts("	--help	print the brief help");
 	puts("	--version");
@@ -48,7 +49,7 @@ main(int argc, char **argv)
 	srand(time(NULL));
 	if (argc>1 && !strcmp(argv[1], "--help")) help();
 	if (argc>1 && !strcmp(argv[1], "--version")) version();
-	while ((ch=getopt(argc,argv,"ervdn:")) != -1)
+	while ((ch=getopt(argc,argv,"ervdmn:")) != -1)
 		switch (ch) {
 		case 'e':
 			opt.exact = 1;
@@ -62,6 +63,9 @@ main(int argc, char **argv)
 		case 'd':
 			opt.dry = 1;
 			break;
+    case 'm':
+      opt.is_md = 1;
+      break;
 		case 'n':
 			opt.maxn = atoi(optarg);
 			break;

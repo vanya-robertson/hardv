@@ -1,0 +1,33 @@
+# Title
+
+Some prose, untouched.
+
+```{python}
+print("this stays exactly the same")
+```
+
+test ```hardv
+Q	this should not work!
+A	potatoes
+```
+
+```{hardv, echo=FALSE }
+Q	What’s 2+2?
+A	4
+MOD	echo -e "hello\n\n"
+```
+More prose.
+```{hardv}
+Q	Capital of France?
+A	Paris
+%%
+```
+```{hardv}
+Q	Capital of England?
+A	London
+%%
+%% comment
+Q	Capital of Spain?
+A	Madrid
+```
+TODO: Once parsefield() and parsetail() streamlined, add a newline above here, in the code block.
