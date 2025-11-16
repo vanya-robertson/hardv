@@ -13,12 +13,21 @@ dump(FILE *fp, struct card *card)
 {
 	struct field *p;
 
+	/* Passthrough card - just output head */
+	if (card->is_passthrough) {
+		if (card->head && fputs(card->head, fp) == EOF) syserr();
+		return;
+	}
+
+	/* Markdown card with fences */
+	if (card->fence_open && fputs(card->fence_open, fp) == EOF) syserr();
 	if (card->head && fputs(card->head, fp) == EOF) syserr();
 	for (p=card->field; p; p=p->next) {
 		if (p->key && fputs(p->key, fp) == EOF) syserr();
 		if (p->val && fputs(p->val, fp) == EOF) syserr();
 	}
 	if (card->tail && fputs(card->tail, fp) == EOF) syserr();
+	if (card->fence_close && fputs(card->fence_close, fp) == EOF) syserr();
 }
 
 void
@@ -26,9 +35,22 @@ ctabload(char *file)
 {
 	static size_t cap = 1;
 	struct card buf;
+	int markdown;
+	char *ext;
 
 	if (ctab==NULL && !(ctab=calloc(cap,sizeof *ctab))) syserr();
-	parseinit(file);
+
+	/* Detect markdown mode by file extension */
+	markdown = 0;
+	ext = strrchr(file, '.');
+	if (ext && strcmp(ext, ".md") == 0)
+		markdown = 1;
+	if (ext && strcmp(ext, ".markdown") == 0)
+		markdown = 1;
+	if (ext && strcmp(ext, ".Rmd") == 0)
+		markdown = 1;
+
+	parseinit(file, markdown);
 	while (parsecard(&buf)) {
 		if (ncards==cap && !(ctab=realloc(ctab,(cap*=2)*sizeof(*ctab))))
 			syserr();

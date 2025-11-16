@@ -25,6 +25,9 @@ struct card {
 	struct field *field;
 	char *tail;
 	char *file;
+	int is_passthrough;
+	char *fence_open;
+	char *fence_close;
 };
 
 /* main.c */
@@ -42,7 +45,7 @@ void ctabdump(char *file);
 void learn(void);
 
 /* parse.c */
-void parseinit(char *path);
+void parseinit(char *path, int markdown);
 struct card *parsecard(struct card *dst);
 void parsedone(void);
 
