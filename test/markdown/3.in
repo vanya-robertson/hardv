@@ -1,0 +1,31 @@
+# Mixed Content Test
+
+Regular markdown paragraph.
+
+- Bullet point 1
+- Bullet point 2
+
+```{hardv}
+Q	What is Git?
+A	Version control system
+```
+
+## Section Header
+
+More text here.
+
+```python
+# This is Python code, not hardv
+def hello():
+    print("world")
+```
+
+```{hardv, tag=important}
+Q	What is Make?
+A	Build automation tool
+%%
+Q	What is GCC?
+A	GNU Compiler Collection
+```
+
+Final paragraph.

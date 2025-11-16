@@ -1,0 +1,37 @@
+# Mixed Content Test
+
+Regular markdown paragraph.
+
+- Bullet point 1
+- Bullet point 2
+
+```{hardv}
+NEXT	2001-08-23 15:31:06 +0800
+PREV	2001-08-21 15:31:06 +0800
+Q	What is Git?
+A	Version control system
+```
+
+## Section Header
+
+More text here.
+
+```python
+# This is Python code, not hardv
+def hello():
+    print("world")
+```
+
+```{hardv, tag=important}
+NEXT	2001-08-23 15:31:06 +0800
+PREV	2001-08-21 15:31:06 +0800
+Q	What is Make?
+A	Build automation tool
+%%
+NEXT	2001-08-23 15:31:06 +0800
+PREV	2001-08-21 15:31:06 +0800
+Q	What is GCC?
+A	GNU Compiler Collection
+```
+
+Final paragraph.

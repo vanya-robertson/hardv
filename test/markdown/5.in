@@ -1,0 +1,17 @@
+# Test with Custom MOD
+
+```{hardv}
+MOD
+	! [ "$HARDV_FIRST" ] && printf '\n'
+	printf 'Custom mod test\n'
+	exit 0
+Q	Question with embedded mod
+A	Answer with embedded mod
+```
+
+Text between blocks.
+
+```hardv
+Q	Standard question
+A	Standard answer
+```

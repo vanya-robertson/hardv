@@ -1,0 +1,21 @@
+# Test with Custom MOD
+
+```{hardv}
+NEXT	2001-08-23 15:31:06 +0800
+PREV	2001-08-21 15:31:06 +0800
+MOD
+	! [ "$HARDV_FIRST" ] && printf '\n'
+	printf 'Custom mod test\n'
+	exit 0
+Q	Question with embedded mod
+A	Answer with embedded mod
+```
+
+Text between blocks.
+
+```hardv
+NEXT	2001-08-23 15:31:06 +0800
+PREV	2001-08-21 15:31:06 +0800
+Q	Standard question
+A	Standard answer
+```

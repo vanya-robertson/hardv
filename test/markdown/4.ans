@@ -1,0 +1,29 @@
+# Edge Cases
+
+Inline code with `hardv` should not be parsed.
+
+```javascript
+// This contains the word hardv in a comment but is JavaScript
+const hardv = "test";
+```
+
+```{hardv}
+NEXT	2001-08-23 15:31:06 +0800
+PREV	2001-08-21 15:31:06 +0800
+Q	Pre-existing card with schedule
+A	Should maintain existing schedule
+```
+
+Indented code block should not be touched:
+
+    ```{hardv}
+    Q	This is indented
+    A	Should not be parsed
+    ```
+
+```{hardv}
+NEXT	2001-08-23 15:31:06 +0800
+PREV	2001-08-21 15:31:06 +0800
+Q	New card without schedule
+A	Gets first schedule
+```
